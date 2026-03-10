@@ -11,6 +11,8 @@ import { Home } from './home/home';
 import { Calculadora } from './calculadora/calculadora';
 import { Cliente } from './cliente/cliente';
 import { PaginaNaoEncontrada } from './pagina-nao-encontrada/pagina-nao-encontrada';
+import { CardDetalhe } from './card-detalhe/card-detalhe';
+import { FormsModule } from '@angular/forms';
 
 @NgModule({
   declarations: [
@@ -21,13 +23,15 @@ import { PaginaNaoEncontrada } from './pagina-nao-encontrada/pagina-nao-encontra
     Home,
     Calculadora,
     Cliente,
-    PaginaNaoEncontrada
+    PaginaNaoEncontrada,
+    CardDetalhe
   ],
   imports: [
     BrowserModule,
     AppRoutingModule,
     NgbModule,
-    NgbCarouselModule
+    NgbCarouselModule,
+    FormsModule
   ],
   providers: [
     provideBrowserGlobalErrorListeners()
