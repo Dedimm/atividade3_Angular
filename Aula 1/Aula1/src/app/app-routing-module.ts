@@ -5,6 +5,9 @@ import { Calculadora } from './calculadora/calculadora';
 import { Cliente } from './cliente/cliente';
 import { PaginaNaoEncontrada } from './pagina-nao-encontrada/pagina-nao-encontrada';
 import { CardDetalhe } from './card-detalhe/card-detalhe';
+import { TelaPai } from './tela-pai/tela-pai';
+import { TelaFilho1 } from './tela-filho1/tela-filho1';
+import { TelaFilho2 } from './tela-filho2/tela-filho2';
 
 const routes: Routes = [
   { path: '', redirectTo: '/home', pathMatch: 'full' },
@@ -12,6 +15,12 @@ const routes: Routes = [
   { path: 'calculadora', component: Calculadora },
   { path: 'cliente', component: Cliente },
   { path: 'card-detalhes/:id', component: CardDetalhe },
+  {
+    path: 'tela-pai', component: TelaPai, children: [
+      { path: 'tela-filho1', component: TelaFilho1 },
+      { path: 'tela-filho2', component: TelaFilho2 }
+    ]
+  },
   { path: '**', component: PaginaNaoEncontrada }
 ];
 

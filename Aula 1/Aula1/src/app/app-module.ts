@@ -13,6 +13,9 @@ import { Cliente } from './cliente/cliente';
 import { PaginaNaoEncontrada } from './pagina-nao-encontrada/pagina-nao-encontrada';
 import { CardDetalhe } from './card-detalhe/card-detalhe';
 import { FormsModule } from '@angular/forms';
+import { TelaPai } from './tela-pai/tela-pai';
+import { TelaFilho1 } from './tela-filho1/tela-filho1';
+import { TelaFilho2 } from './tela-filho2/tela-filho2';
 
 @NgModule({
   declarations: [
@@ -24,7 +27,10 @@ import { FormsModule } from '@angular/forms';
     Calculadora,
     Cliente,
     PaginaNaoEncontrada,
-    CardDetalhe
+    CardDetalhe,
+    TelaPai,
+    TelaFilho1,
+    TelaFilho2
   ],
   imports: [
     BrowserModule,
