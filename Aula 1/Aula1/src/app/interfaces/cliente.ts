@@ -3,4 +3,5 @@ export interface ICliente {
     nome: string;
     email: string;
     cidade: string;
+    ativo: boolean;
 }
