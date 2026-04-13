@@ -1,4 +1,5 @@
 import { Component } from '@angular/core';
+import { NgForm } from '@angular/forms';
 
 @Component({
   selector: 'app-tela-filho1',
@@ -7,5 +8,13 @@ import { Component } from '@angular/core';
   styleUrl: './tela-filho1.css',
 })
 export class TelaFilho1 {
+  usuario: any = {};
 
+  onSubmit(form: NgForm) {
+    if (form.valid) {
+      console.log(this.usuario);
+    } else {
+      console.log("Formulário inválido");
+    }
+  }
 }
