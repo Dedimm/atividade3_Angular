@@ -1,0 +1,50 @@
+<div class="modal-header">
+    <h4 class="modal-title">Aluno Detalhe</h4>
+    <button type="button" class="btn-close" aria-label="Close" (click)="activeModal.dismiss('Cross click')"></button>
+</div>
+<form [formGroup]="formAluno" (ngSubmit)="onSubmit()">
+    <div class="modal-body">
+        <!--ATIVO-->
+        <div class="row mb-3">
+            <div class="col-md-12">
+                <input id="ativo" type="checkbox" formControlName="ativo" class="form-check-input">
+                <label for="ativo" class="form-label">Ativo</label>
+            </div>
+        </div>
+        <!--RA-->
+        <label for="ra" class="form-label">RA:</label>
+        <input id="ra" type="text" formControlName="ra" class="form-control">
+        <div class="erro"
+            *ngIf="formAluno.get('ra')?.invalid && (formAluno.get('ra')?.dirty || formAluno.get('ra')?.touched)">
+            <div *ngIf="formAluno.get('ra')?.getError('required')">RA é obrigatório</div>
+            <div *ngIf="formAluno.get('ra')?.getError('maxLength')">RA deve conter no máximo 10 caracteres</div>
+        </div>
+        <!--NOME-->
+        <label for="nome" class="form-label">Nome:</label>
+        <input id="nome" type="text" formControlName="nome" class="form-control">
+        <div class="erro"
+            *ngIf="formAluno.get('nome')?.invalid && (formAluno.get('nome')?.dirty || formAluno.get('nome')?.touched)">
+            <div *ngIf="formAluno.get('nome')?.getError('required')">Nome é obrigatório</div>
+        </div>
+        <!--EMAIL-->
+        <label for="email" class="form-label">Email:</label>
+        <input id="email" type="text" formControlName="email" class="form-control">
+        <div class="erro"
+            *ngIf="formAluno.get('email')?.invalid && (formAluno.get('email')?.dirty || formAluno.get('email')?.touched)">
+            <div *ngIf="formAluno.get('email')?.getError('required')">Email é obrigatório</div>
+        </div>
+        <!--CURSO-->
+        <label for="curso" class="form-label">Curso:</label>
+        <input id="curso" type="text" formControlName="curso" class="form-control">
+        <div class="erro"
+            *ngIf="formAluno.get('curso')?.invalid && (formAluno.get('curso')?.dirty || formAluno.get('curso')?.touched)">
+            <div *ngIf="formAluno.get('curso')?.getError('required')">Curso é obrigatório</div>
+        </div>
+
+    </div>
+    <div class="modal-footer">
+        <button type="submit" class="btn btn-outline-primary">Salvar</button>
+        <button type="button" class="btn btn-outline-secondary"
+            (click)="activeModal.dismiss('Dismiss click')">Fechar</button>
+    </div>
+</form>

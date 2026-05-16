@@ -8,6 +8,7 @@ import { CardDetalhe } from './card-detalhe/card-detalhe';
 import { TelaPai } from './tela-pai/tela-pai';
 import { TelaFilho1 } from './tela-filho1/tela-filho1';
 import { TelaFilho2 } from './tela-filho2/tela-filho2';
+import { Aluno } from './aluno/aluno';
 
 const routes: Routes = [
   { path: '', redirectTo: '/home', pathMatch: 'full' },
@@ -21,6 +22,7 @@ const routes: Routes = [
       { path: 'tela-filho2', component: TelaFilho2 }
     ]
   },
+  { path: 'aluno', component: Aluno },
   { path: '**', component: PaginaNaoEncontrada }
 ];
 

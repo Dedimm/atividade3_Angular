@@ -6,7 +6,7 @@ import { App } from './app';
 import { MenuSuperior } from './menu-superior/menu-superior';
 import { Destaque } from './destaque/destaque';
 import { Cards } from './cards/cards';
-import { NgbCarouselModule, NgbModule } from '@ng-bootstrap/ng-bootstrap';
+import { NgbCarouselModule, NgbModule, NgbToastModule } from '@ng-bootstrap/ng-bootstrap';
 import { Home } from './home/home';
 import { Calculadora } from './calculadora/calculadora';
 import { Cliente } from './cliente/cliente';
@@ -16,6 +16,10 @@ import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { TelaPai } from './tela-pai/tela-pai';
 import { TelaFilho1 } from './tela-filho1/tela-filho1';
 import { TelaFilho2 } from './tela-filho2/tela-filho2';
+import { Aluno } from './aluno/aluno';
+import { AlunoDetalhe } from './aluno/aluno-detalhe/aluno-detalhe';
+import { ToastsContainer } from './services/toast-container';
+import { NgTemplateOutlet } from '@angular/common';
 
 @NgModule({
   declarations: [
@@ -30,7 +34,10 @@ import { TelaFilho2 } from './tela-filho2/tela-filho2';
     CardDetalhe,
     TelaPai,
     TelaFilho1,
-    TelaFilho2
+    TelaFilho2,
+    Aluno,
+    AlunoDetalhe,
+    ToastsContainer
   ],
   imports: [
     BrowserModule,
@@ -38,7 +45,8 @@ import { TelaFilho2 } from './tela-filho2/tela-filho2';
     NgbModule,
     NgbCarouselModule,
     FormsModule,
-    ReactiveFormsModule
+    ReactiveFormsModule,
+    NgbToastModule, NgTemplateOutlet
   ],
   providers: [
     provideBrowserGlobalErrorListeners()
