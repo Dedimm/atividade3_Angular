@@ -1,6 +1,9 @@
 const express = require('express');
 const usuarioRouter = require('./routes/usuarioRouter');
 const calculadoraRouter = require('./routes/calculadoraRouter');
+const mongoose = require('mongoose');
+require('dotenv').config();
+
 
 const app = express();
 app.use(express.json());
@@ -27,5 +30,11 @@ app.post("/soma", (request, response) => {
     return response.json({ "resultado": resultado });
 });
 */
-app.listen(3000, () =>
-    console.log('Servidor rodando na porta: 3000'));
+
+mongoose.connect(process.env.DB_CONEXAO)
+    .then(() => {
+        app.listen(3000, () => {
+            console.log('Conectado ao mongoDB');
+            console.log('Servidor rodando na porta: 3000')
+        });
+    });
