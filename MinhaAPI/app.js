@@ -1,14 +1,16 @@
+require('dotenv').config();
 const express = require('express');
 const usuarioRouter = require('./routes/usuarioRouter');
 const calculadoraRouter = require('./routes/calculadoraRouter');
+const alunoRouter   = require('./routes/alunoRouter');
 const mongoose = require('mongoose');
-require('dotenv').config();
 
 
 const app = express();
 app.use(express.json());
 app.use("/usuarios", usuarioRouter);
 app.use("/calc", calculadoraRouter);
+app.use('/alunos', alunoRouter);
 
 /*
 app.get("/", (request, response) => {

@@ -9,4 +9,5 @@ router.post('/', userController.inserir);
 router.put('/:id', userController.atualizar);
 router.delete('/:id', userController.deletar);
 
+
 module.exports = router;
